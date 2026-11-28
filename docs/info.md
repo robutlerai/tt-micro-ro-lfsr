@@ -33,3 +33,28 @@ Two small test structures share this micro tile.
 ## External hardware
 
 None required. A frequency counter or oscilloscope on uo[7] is optional for the ring oscillator.
+
+## Results
+
+Designed on Robutler (https://robutler.ai). The layout is made by Tiny Tapeout's standard flow (LibreLane 3.0.14, sky130A,
+sky130_fd_sc_hd cells).
+
+| Check | Result |
+|---|---|
+| cocotb tests, RTL | 3 of 3 pass |
+| cocotb tests, gate-level netlist after layout | 3 of 3 pass (the running ring oscillator is checked at RTL only, see below) |
+| Tiny Tapeout precheck (GitHub action) | pass |
+| Magic DRC / LVS / antenna | 0 / 0 / 0 errors |
+| Setup slack, 20 ns clock constraint | +8.76 ns worst (ss, 100 C, 1.60 V); +10.22 ns (tt, 25 C, 1.80 V); +10.83 ns (ff, -40 C, 1.95 V) |
+| Hold slack | +0.116 ns worst (ff, -40 C, 1.95 V); +0.33 ns (tt, 25 C, 1.80 V); +0.91 ns (ss, 100 C, 1.60 V) |
+
+| Area | Value |
+|---|---|
+| Die (micro tile) | 70.38 x 51.68 um (3,637 um2), core 2,999 um2 |
+| Standard cells | 275 placed, 2,658 um2, 88.6 % of the core |
+| Flip-flops | 38 (6 divider, 8 counter, 16 LFSR, 8 MISR) |
+| Ring oscillator | 1 nand2_1 and 30 inv_1 cells, kept as instantiated |
+
+The gate-level simulation cannot run the ring oscillator: the cell models give logic cells zero delay, so an enabled ring
+never lets simulated time advance. The gate-level test checks the stopped ring and the readout; the RTL test checks the
+running ring with a delay model. The ring frequency is known only from a measurement on the chip.

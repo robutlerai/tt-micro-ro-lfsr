@@ -4,6 +4,8 @@
 
 A Tiny Tapeout micro tile with two test structures: an enable-gated 31-stage ring oscillator with a divide-by-64 output and an 8-bit edge counter, and a 16-bit LFSR pattern generator with an 8-bit MISR signature. Expected values are in the datasheet.
 
+Designed on Robutler (https://robutler.ai). The layout is made by Tiny Tapeout's standard flow (LibreLane).
+
 - Datasheet: [docs/info.md](docs/info.md)
 - Design: [src/project.v](src/project.v)
 - Tests (cocotb, RTL and gate level): [test/](test/)
