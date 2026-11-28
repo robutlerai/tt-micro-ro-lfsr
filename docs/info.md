@@ -58,3 +58,25 @@ sky130_fd_sc_hd cells).
 The gate-level simulation cannot run the ring oscillator: the cell models give logic cells zero delay, so an enabled ring
 never lets simulated time advance. The gate-level test checks the stopped ring and the readout; the RTL test checks the
 running ring with a delay model. The ring frequency is known only from a measurement on the chip.
+
+## Figures
+
+![ro block diagram](images/ro-block-diagram.svg)
+
+*Block diagram and ring structure, drawn from src/project.v. The ring's 31 cells are instantiated by name, so synthesis keeps them.*
+
+![ro gate level schematic](images/ro-gate-level-schematic.svg)
+
+*Gate-level schematic generated from src/project.v with yosys (generic gates, the ring's sky130 cells kept as boxes) and netlistsvg.*
+
+![lfsr misr waveform](images/lfsr-misr-waveform.svg)
+
+*LFSR and MISR with STEP held high for 40 clocks, from reset. RTL simulation (Icarus Verilog), 10 MHz clock. After 1 step: LFSR 0x59C3, MISR 0x4D; after 10 steps: 0x8791, 0x1D, as in the table above.*
+
+![ring rtl model](images/ring-rtl-model.svg)
+
+*Ring oscillator, divider and counter while RO_EN is high for 2 us. RTL simulation with the ring delay model (3.1 ns per half period). The model only checks the divider and counter logic; the real ring frequency is known only from a measurement on the chip.*
+
+![ro layout](images/ro-layout.png)
+
+*Layout of the micro tile (70.38 x 51.68 um), rendered by Tiny Tapeout's flow (LibreLane 3.0.14) on a local run of the same sources.*
