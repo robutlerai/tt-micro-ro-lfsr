@@ -1,0 +1,25 @@
+![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg)
+
+# Ring oscillator and LFSR/MISR test structures
+
+A Tiny Tapeout micro tile with two test structures: an enable-gated 31-stage ring oscillator with a divide-by-64 output and an 8-bit edge counter, and a 16-bit LFSR pattern generator with an 8-bit MISR signature. Expected values are in the datasheet.
+
+- Datasheet: [docs/info.md](docs/info.md)
+- Design: [src/project.v](src/project.v)
+- Tests (cocotb, RTL and gate level): [test/](test/)
+
+Tile size: micro (clk, rst_n, ui_in and uo_out only). Shuttle: Tiny Tapeout SKY 26e.
+
+## Running the tests
+
+```sh
+cd test
+pip install -r requirements.txt
+make            # RTL
+```
+
+The gate-level test runs in the GitHub `gds` workflow on the hardened netlist.
+
+## About Tiny Tapeout
+
+Tiny Tapeout makes it easy and cheap to get small digital and analog designs manufactured on a real chip. See https://tinytapeout.com.
